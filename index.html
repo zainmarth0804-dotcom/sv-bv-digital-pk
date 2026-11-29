@@ -109,16 +109,7 @@ const VIDEOMART_CONFIG = Object.freeze({
   }
 });
 const cats=["Science & Technology","Comedy","Travel & Events","Education","Entertainment","Film & Animation","Gaming","Music","Sports","Cars & Vehicles","Pets & Animals","How to & Style","Nonprofits & Activism"];
-const data=[
- ["The Science of Deep Space","Science & Technology",24.99,"🚀","42:18","A visual journey through modern astronomy.","Creator Studio"],
- ["Stand-up Night: Live Set","Comedy",8.50,"🎤","36:04","A full-length original comedy performance.","LaughLab"],
- ["Hidden Trails of the Alps","Travel & Events",18.00,"🏔️","1:12:09","Cinematic travel film across alpine trails.","Wander Films"],
- ["Learn JavaScript From Zero","Education",29.00,"💻","2:14:30","A practical beginner-friendly programming course.","CodePath"],
- ["Behind the Scenes: Indie Film","Film & Animation",14.00,"🎬","58:42","An independent filmmaking masterclass.","FrameWorks"],
- ["Strategy Guide: Open World Games","Gaming",12.99,"🎮","1:03:11","Advanced gameplay and strategy guide.","PixelPro"],
- ["Acoustic Sessions Vol. 1","Music",9.99,"🎸","31:50","Original acoustic performance and recording.","SoundHouse"],
- ["Wildlife in the Rainforest","Pets & Animals",16.50,"🦜","47:25","Nature footage captured by an independent creator.","WildEarth"]
-].map((v,i)=>({id:i+1,title:v[0],cat:v[1],price:v[2],emoji:v[3],duration:v[4],desc:v[5],seller:v[6]}));
+const data=[];
 let active="All categories",purchased=[],sales=0,gross=0;
 const $=id=>document.getElementById(id);
 function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
@@ -130,7 +121,7 @@ function chooseCat(c){active=c;initCats();renderVideos();$("listingTitle").textC
 function renderVideos(){
  let q=$("search").value.toLowerCase(),list=data.filter(v=>(active==="All categories"||v.cat===active)&&(v.title+" "+v.cat+" "+v.seller).toLowerCase().includes(q));
  const sort=$("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
- $("videos").innerHTML=list.length?list.map((v,i)=>`<article class="video"><div class="thumb ${i%4===1?'t2':i%4===2?'t3':i%4===3?'t4':''}">${v.emoji}<span class="duration">${v.duration}</span></div><div class="vbody"><h3>${esc(v.title)}</h3><div class="vmeta"><span>${esc(v.seller)}</span><span>${esc(v.cat)}</span></div><p class="muted" style="font-size:12px;min-height:34px">${esc(v.desc)}</p><div class="price-row"><span class="price">$${v.price.toFixed(2)}</span><button class="primary small" onclick="buy(${v.id})">Buy video</button></div></div></article>`).join(""):`<div class="muted">No videos found in this category.</div>`;
+ $("videos").innerHTML=list.length?list.map((v,i)=>`<article class="video"><div class="thumb ${i%4===1?'t2':i%4===2?'t3':i%4===3?'t4':''}">${v.emoji}<span class="duration">${v.duration}</span></div><div class="vbody"><h3>${esc(v.title)}</h3><div class="vmeta"><span>${esc(v.seller)}</span><span>${esc(v.cat)}</span></div><p class="muted" style="font-size:12px;min-height:34px">${esc(v.desc)}</p><div class="price-row"><span class="price">$${v.price.toFixed(2)}</span><button class="primary small" onclick="buy(${v.id})">Buy video</button></div></div></article>`).join(""):`<div class="muted">No videos are available yet. Please check back later.</div>`;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function buy(id){
