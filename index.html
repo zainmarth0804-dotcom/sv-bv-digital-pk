@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SV &amp; BV Digital.PK — Buy &amp; Sell Videos</title>
+<style>
+:root{--bg:#f5f6fa;--ink:#171923;--muted:#697386;--brand:#5b45e0;--brand2:#7c3aed;--line:#e7e9f0;--card:#fff;--green:#138a58;--red:#c53646}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650}
+.top{background:#17152a;color:white;padding:13px max(20px,calc((100% - 1200px)/2));display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:.6px;white-space:nowrap}.logo span{color:#a99cff}.logo small{font-size:.62em;vertical-align:super;letter-spacing:0;margin-left:1px}
+.search{flex:1;display:flex;max-width:540px}.search input{width:100%;border:0;border-radius:9px 0 0 9px;padding:11px 13px}.search button{border-radius:0 9px 9px 0;background:#8e7bff;color:white}
+.top-actions{display:flex;gap:8px;margin-left:auto}.ghost{background:#302c49;color:white}.primary{background:var(--brand);color:white}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.small{font-size:13px;padding:8px 11px}
+main{max-width:1200px;margin:24px auto;padding:0 20px}
+.navcats{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:thin}.chip{white-space:nowrap;background:white;border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:#4b5363;font-size:13px}.chip.active{background:#211b49;color:white;border-color:#211b49}
+.hero{background:linear-gradient(115deg,#211b49,#5639ba 65%,#946cff);border-radius:20px;color:white;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.06;margin:0 0 12px}.hero p{color:#e3defe;max-width:570px;margin:0 0 20px}.hero-art{font-size:100px;opacity:.95;filter:drop-shadow(0 14px 18px #17102b66)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.video{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #20243a08}.thumb{height:145px;display:grid;place-items:center;font-size:53px;color:white;position:relative;background:linear-gradient(135deg,#352e69,#a68afc)}.thumb.t2{background:linear-gradient(135deg,#1f5968,#55b5a6)}.thumb.t3{background:linear-gradient(135deg,#7b3c43,#e79b65)}.thumb.t4{background:linear-gradient(135deg,#293d73,#73a7d9)}
+.duration{position:absolute;right:9px;bottom:8px;background:#10121bd9;color:white;border-radius:5px;padding:3px 6px;font-size:11px}.vbody{padding:13px}.vbody h3{font-size:15px;margin:0 0 6px}.vmeta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-weight:850;font-size:18px}.tag{font-size:11px;color:#5141b6;background:#f0edff;border-radius:99px;padding:4px 8px}
+.notice{border:1px solid #e8e4ff;background:#f4f1ff;color:#463b91;padding:12px 14px;border-radius:11px;font-size:13px;margin:18px 0}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}.panel h2{margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#4c5362}.field input,.field select,.field textarea{border:1px solid #dfe2ea;border-radius:9px;padding:11px;background:white;min-width:0}.field textarea{min-height:80px}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f8f8fc;border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.footer{padding:35px 20px;text-align:center;color:var(--muted);font-size:12px}
+.modalback{position:fixed;inset:0;background:#10121b88;display:grid;place-items:center;z-index:10;padding:18px}.modal{background:white;border-radius:17px;padding:23px;width:min(440px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin-top:0}.modal .field{margin:12px 0}.close{float:right;background:#f0f1f5;padding:5px 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17152a;color:white;padding:12px 18px;border-radius:10px;z-index:20;box-shadow:0 8px 25px #0003;max-width:90%;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.hero-art{font-size:70px}}
+@media(max-width:560px){main{padding:0 13px}.grid{grid-template-columns:1fr 1fr;gap:10px}.thumb{height:110px;font-size:40px}.vbody{padding:10px}.hero{padding:22px}.hero-art{display:none}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{padding:12px 14px}.top-actions button{padding:8px}.section-head h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">SV &amp; BV Digital.<small>PK</small></div>
+  <div class="search"><input id="search" placeholder="Search videos, creators or topics…"><button onclick="renderVideos()">Search</button></div>
+  <div class="top-actions"><button class="ghost small" onclick="showLibrary()">My library</button><button class="ghost small" onclick="showSeller()">Seller</button><button class="ghost small" onclick="showAuth()">Sign in</button><button class="primary small" onclick="showUpload()">＋ Sell a video</button></div>
+</header>
+<main>
+  <nav class="navcats" id="categories"></nav>
+  <section class="hero">
+    <div><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#cfc5ff;margin-bottom:12px">THE VIDEO MARKETPLACE</div><h1>Discover. Buy.<br>Own the video.</h1><p>Explore original videos from creators around the world. Find the footage, lessons and entertainment you need.</p><button class="primary" style="background:white;color:#35256e" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explore marketplace →</button></div>
+    <div class="hero-art">▶</div>
+  </section>
+  <div class="notice">Demo preview: purchases, uploads, login and balances are simulated in this browser. No real payments or email verification occur.</div>
+  <section id="market">
+    <div class="section-head"><div><h2 id="listingTitle">Explore videos</h2><div class="muted" style="font-size:13px">Curated creator-owned video listings</div></div><select id="sort" class="outline" onchange="renderVideos()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div class="grid" id="videos"></div>
+  </section>
+  <section id="upload" class="panel hidden">
+    <h2>Upload a video</h2><p class="muted">Only the approved marketplace categories are accepted. Maximum duration: 3 hours 50 minutes.</p>
+    <form id="uploadForm" class="formgrid">
+      <div class="field full"><label>Video file</label><input id="videoFile" type="file" accept="video/*" required></div>
+      <div class="field"><label>Video title</label><input id="videoTitle" required maxlength="100" placeholder="Give your video a title"></div>
+      <div class="field"><label>Category</label><select id="videoCategory" required></select></div>
+      <div class="field"><label>Price (USD)</label><input id="videoPrice" type="number" min="0.50" step="0.01" required placeholder="19.99"></div>
+      <div class="field"><label>Video language</label><select id="videoLanguage"><option>English</option><option>Urdu</option><option>Hindi</option><option>Arabic</option><option>Spanish</option><option>German</option><option>French</option><option>Turkish</option><option>Other</option></select></div>
+      <div class="field full"><label>Description</label><textarea id="videoDescription" maxlength="2000" placeholder="Describe what buyers will receive"></textarea></div>
+      <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required style="width:auto"> I own this video or have the necessary rights to sell it.</label></div>
+      <div class="field full"><button class="primary" type="submit">Validate & submit listing</button></div>
+    </form>
+  </section>
+  <section id="library" class="panel hidden"><h2>My purchased videos</h2><div id="purchases" class="muted">You have not purchased any demo videos yet.</div></section>
+  <section id="seller" class="panel hidden"><h2>Seller dashboard</h2><div class="stats"><div class="stat"><b id="salesCount">0</b><span>Demo sales</span></div><div class="stat"><b id="gross">$0.00</b><span>Gross sales</span></div><div class="stat"><b id="earnings">$0.00</b><span>Illustrative seller earnings (80%)</span></div></div><p class="muted" style="font-size:12px;margin-bottom:0">Actual payouts require seller identity checks, payment-provider onboarding, tax handling and settlement integration.</p></section>
+  <section class="panel"><h2>Marketplace rules</h2><div class="muted" style="font-size:13px">Permitted categories only • Maximum duration 3:50:00 • Rights-holder authorization required • Copyright reports and human review • Refund and dispute process • No guaranteed worldwide payment coverage.</div></section>
+  <section class="panel" id="howItWorks"><h2>How SV &amp; BV Digital.PK works</h2>
+    <div class="formgrid" style="font-size:13px">
+      <div><b>1. Account access</b><p class="muted">Sign in with Google or verify an email using a one-time six-digit code. Real OTPs must be randomly generated, single-use, short-lived and rate-limited.</p></div>
+      <div><b>2. Payment method</b><p class="muted">A buyer must add a supported payment method before purchasing. The payment provider may infer the card's issuing country from its BIN; the checkout should not expose a country selector.</p></div>
+      <div><b>3. Creator earnings</b><p class="muted">Illustrative split: 20% platform commission and 80% creator share. Taxes, processor fees, refunds, chargebacks and currency conversion are calculated separately.</p></div>
+      <div><b>4. Purchase and delivery</b><p class="muted">After successful payment, the listing is unpublished and the buyer receives a private library entitlement. Download availability follows the license and secure delivery policy.</p></div>
+      <div><b>5. Language access</b><p class="muted">Plan for subtitles, translated metadata and optional AI dubbing/voice tracks. Language availability depends on the selected translation and speech providers.</p></div>
+      <div><b>6. Rights and originality</b><p class="muted">Require seller rights confirmation, fingerprint matching, duplicate checks and copyright complaints review. No automated system can guarantee that a video has never appeared anywhere online.</p></div>
+    </div>
+    <div class="notice">Checkout confirmation (English): “You are satisfied with the payment method you have added.”</div>
+  </section>
+
+</main>
+<footer class="footer">© 2026 SV &amp; BV Digital.PK • Demo marketplace concept • Terms • Privacy • Copyright policy</footer>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+/* VIDEOMART BACKGROUND PRODUCT / POLICY CONFIGURATION
+   These are requirements, not live integrations. Enforce them again on the server.
+   Never put secret API values in this file or expose them to browser JavaScript.
+*/
+const VIDEOMART_CONFIG = Object.freeze({
+  allowedCategories: ["Science & Technology","Comedy","Travel & Events","Education","Entertainment","Film & Animation","Gaming","Music","Sports","Cars & Vehicles","Pets & Animals","How to & Style","Nonprofits & Activism"],
+  maxDurationSeconds: 13800, platformCommissionPercent: 20, creatorSharePercent: 80,
+  auth: { googleOAuth: true, emailOtpDigits: 6, otpPreloadedCodes: false, otpSingleUse: true, otpExpires: true, rateLimited: true },
+  checkout: { requireSavedPaymentMethod: true, inferIssuerCountryFromCardBin: true, showCountrySelector: false, storeRawCardData: false },
+  media: { rightsDeclarationRequired: true, duplicateFingerprintChecks: true, copyrightReview: true, aiModeration: true, worldwideOriginalityGuarantee: false },
+  delivery: { unpublishListingAfterPurchase: true, buyerLibraryEntitlement: true, deleteBuyerCopyAfterDownload: false, preserveBuyerDownloadRights: true },
+  localization: { subtitles: true, translatedMetadata: true, optionalAiDubbing: true, everyLanguageGuaranteed: false },
+  notices: {
+    removedVideo: "Your video has been removed because it does not comply with our platform's content categories. If you attempt to upload another prohibited video, your account may be permanently deleted.",
+    paymentConfirmation: "You are satisfied with the payment method you have added."
+  },
+  backgroundPolicies: ["copyright and duplicate-content handling", "seller rights and identity verification", "fraud and chargeback monitoring", "refunds and buyer disputes", "privacy and data retention", "content moderation and appeals", "payout settlement and tax compliance", "account security and audit logs"],
+  // Private deployment checklist: keep this configuration out of the visible marketplace UI.
+  integrations: {
+    requiredServerSecrets: ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "EMAIL_PROVIDER_API_KEY", "PAYMENT_PROVIDER_SECRET_KEY", "VIDEO_STORAGE_ACCESS_KEY", "VIDEO_STORAGE_SECRET_KEY", "AI_MODERATION_API_KEY", "AI_DUBBING_API_KEY"],
+    services: ["Google OAuth and email OTP delivery", "payment gateway, card tokenization and seller payouts", "private video storage and secure delivery", "copyright fingerprinting and moderation", "translation, subtitles and AI dubbing"],
+    secretHandling: "Store credentials only in the hosting provider's server-side Secrets or Environment Variables. Never expose secret values in HTML, browser JavaScript, source maps, logs, or client responses."
+  }
+});
+const cats=["Science & Technology","Comedy","Travel & Events","Education","Entertainment","Film & Animation","Gaming","Music","Sports","Cars & Vehicles","Pets & Animals","How to & Style","Nonprofits & Activism"];
+const data=[
+ ["The Science of Deep Space","Science & Technology",24.99,"🚀","42:18","A visual journey through modern astronomy.","Creator Studio"],
+ ["Stand-up Night: Live Set","Comedy",8.50,"🎤","36:04","A full-length original comedy performance.","LaughLab"],
+ ["Hidden Trails of the Alps","Travel & Events",18.00,"🏔️","1:12:09","Cinematic travel film across alpine trails.","Wander Films"],
+ ["Learn JavaScript From Zero","Education",29.00,"💻","2:14:30","A practical beginner-friendly programming course.","CodePath"],
+ ["Behind the Scenes: Indie Film","Film & Animation",14.00,"🎬","58:42","An independent filmmaking masterclass.","FrameWorks"],
+ ["Strategy Guide: Open World Games","Gaming",12.99,"🎮","1:03:11","Advanced gameplay and strategy guide.","PixelPro"],
+ ["Acoustic Sessions Vol. 1","Music",9.99,"🎸","31:50","Original acoustic performance and recording.","SoundHouse"],
+ ["Wildlife in the Rainforest","Pets & Animals",16.50,"🦜","47:25","Nature footage captured by an independent creator.","WildEarth"]
+].map((v,i)=>({id:i+1,title:v[0],cat:v[1],price:v[2],emoji:v[3],duration:v[4],desc:v[5],seller:v[6]}));
+let active="All categories",purchased=[],sales=0,gross=0;
+const $=id=>document.getElementById(id);
+function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function initCats(){
+ $("categories").innerHTML=["All categories",...cats].map(c=>`<button class="chip ${c===active?'active':''}" onclick="chooseCat(${JSON.stringify(c)})">${c}</button>`).join("");
+ $("videoCategory").innerHTML=cats.map(c=>`<option>${c}</option>`).join("");
+}
+function chooseCat(c){active=c;initCats();renderVideos();$("listingTitle").textContent=c==="All categories"?"Explore videos":c}
+function renderVideos(){
+ let q=$("search").value.toLowerCase(),list=data.filter(v=>(active==="All categories"||v.cat===active)&&(v.title+" "+v.cat+" "+v.seller).toLowerCase().includes(q));
+ const sort=$("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ $("videos").innerHTML=list.length?list.map((v,i)=>`<article class="video"><div class="thumb ${i%4===1?'t2':i%4===2?'t3':i%4===3?'t4':''}">${v.emoji}<span class="duration">${v.duration}</span></div><div class="vbody"><h3>${esc(v.title)}</h3><div class="vmeta"><span>${esc(v.seller)}</span><span>${esc(v.cat)}</span></div><p class="muted" style="font-size:12px;min-height:34px">${esc(v.desc)}</p><div class="price-row"><span class="price">$${v.price.toFixed(2)}</span><button class="primary small" onclick="buy(${v.id})">Buy video</button></div></div></article>`).join(""):`<div class="muted">No videos found in this category.</div>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buy(id){
+ const v=data.find(x=>x.id===id);if(!v)return;
+ if(purchased.includes(id)){toast("This demo video is already in your library.");return}
+ if(!confirm(`Demo purchase: ${v.title} for $${v.price.toFixed(2)}?\\n\\nNo real payment will be taken.`))return;
+ purchased.push(id);sales++;gross+=v.price;updateDashboard();renderLibrary();toast("Demo purchase complete. Video added to your library.");
+}
+function updateDashboard(){$("salesCount").textContent=sales;$("gross").textContent="$"+gross.toFixed(2);$("earnings").textContent="$"+(gross*.8).toFixed(2)}
+function renderLibrary(){$("purchases").innerHTML=purchased.length?data.filter(v=>purchased.includes(v.id)).map(v=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(v.title)}</b><div class="muted" style="font-size:12px">${esc(v.cat)} · $${v.price.toFixed(2)}</div><button class="outline small" onclick="toast('Download is disabled in this frontend demo.')">Download (demo)</button></div>`).join(""):"You have not purchased any demo videos yet."}
+function hidePanels(){["upload","library","seller"].forEach(id=>$(id).classList.add("hidden"))}
+function showUpload(){hidePanels();$("upload").classList.remove("hidden");$("upload").scrollIntoView({behavior:"smooth"})}
+function showLibrary(){hidePanels();$("library").classList.remove("hidden");renderLibrary();$("library").scrollIntoView({behavior:"smooth"})}
+function showSeller(){hidePanels();$("seller").classList.remove("hidden");$("seller").scrollIntoView({behavior:"smooth"})}
+function showAuth(){
+ $("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2>Welcome to SV &amp; BV Digital.PK</h2><p class="muted">Sign in to buy videos or manage your creator account.</p><button class="outline" style="width:100%;margin:7px 0" onclick="toast('Google OAuth needs backend configuration.');closeModal()">Continue with Google</button><div class="field"><label>Email address</label><input id="authEmail" type="email" placeholder="you@example.com"></div><button class="primary" style="width:100%" onclick="sendDemoOtp()">Continue with email</button><p class="muted" style="font-size:11px">Demo only: real OTP delivery and verification are not enabled.</p></div></div>`;
+}
+function sendDemoOtp(){const e=$("authEmail").value;if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){toast("Enter a valid email address.");return}toast("Email accepted in demo. Connect a secure OTP provider for real verification.");closeModal()}
+function closeModal(){$("modalRoot").innerHTML=""}
+$("uploadForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=$("videoFile").files[0];if(!f)return;
+ if(!f.type.startsWith("video/")){toast("Please select a valid video file.");return}
+ const url=URL.createObjectURL(f),vid=document.createElement("video");vid.preload="metadata";vid.onloadedmetadata=()=>{
+ URL.revokeObjectURL(url);if(vid.duration>VIDEOMART_CONFIG.maxDurationSeconds){toast("Upload rejected: maximum video duration is 3 hours 50 minutes.");return}
+ toast("Video passed browser-side duration check. Backend moderation and upload storage are not connected.");
+ };vid.onerror=()=>toast("Could not read video metadata.");vid.src=url;
+});
+initCats();renderVideos();
+</script>
+</body></html>
