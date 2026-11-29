@@ -40,7 +40,7 @@ main{max-width:1200px;margin:24px auto;padding:0 20px}
     <div><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#cfc5ff;margin-bottom:12px">THE VIDEO MARKETPLACE</div><h1>Discover. Buy.<br>Own the video.</h1><p>Explore original videos from creators around the world. Find the footage, lessons and entertainment you need.</p><button class="primary" style="background:white;color:#35256e" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explore marketplace →</button></div>
     <div class="hero-art">▶</div>
   </section>
-  <div class="notice">Demo preview: purchases, uploads, login and balances are simulated in this browser. No real payments or email verification occur.</div>
+  <div class="notice">Demo preview: marketplace listings, purchases, uploads and balances are simulated in this browser. Supabase provides real sign-in; payments and video storage are not connected.</div>
   <section id="market">
     <div class="section-head"><div><h2 id="listingTitle">Explore videos</h2><div class="muted" style="font-size:13px">Curated creator-owned video listings</div></div><select id="sort" class="outline" onchange="renderVideos()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
     <div class="grid" id="videos"></div>
@@ -164,7 +164,7 @@ async function signInWithGoogle(){
 }
 async function sendEmailOtp(){
   const email = $("authEmail").value.trim();
-  if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){toast("Enter a valid email address.");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a valid email address.");return}
   const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
   if(error){toast("Could not send code: " + error.message);return}
   $("otpStep").classList.remove("hidden");
@@ -173,7 +173,7 @@ async function sendEmailOtp(){
 async function verifyEmailOtp(){
   const email = $("authEmail").value.trim();
   const token = $("authOtp").value.trim();
-  if(!/^\\d{6}$/.test(token)){toast("Enter the six-digit code.");return}
+  if(!/^\d{6}$/.test(token)){toast("Enter the six-digit code.");return}
   const { error } = await supabaseClient.auth.verifyOtp({ email, token, type: "email" });
   if(error){toast("Code verification failed: " + error.message);return}
   closeModal();
