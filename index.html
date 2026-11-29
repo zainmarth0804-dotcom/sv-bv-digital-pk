@@ -32,7 +32,7 @@ main{max-width:1200px;margin:24px auto;padding:0 20px}
 <header class="top">
   <div class="logo">SV &amp; BV Digital.<small>PK</small></div>
   <div class="search"><input id="search" placeholder="Search videos, creators or topics…"><button onclick="renderVideos()">Search</button></div>
-  <div class="top-actions"><button class="ghost small" onclick="showLibrary()">My library</button><button class="ghost small" onclick="showSeller()">Seller</button><button class="ghost small" onclick="showAuth()">Sign in</button><button class="primary small" onclick="showUpload()">＋ Sell a video</button></div>
+  <div class="top-actions"><button class="ghost small" onclick="showLibrary()">My library</button><button class="ghost small" onclick="showSeller()">Seller</button><button class="ghost small" id="authButton" onclick="showAuth()">Sign in</button><button class="primary small" onclick="showUpload()">＋ Sell a video</button></div>
 </header>
 <main>
   <nav class="navcats" id="categories"></nav>
@@ -76,7 +76,14 @@ main{max-width:1200px;margin:24px auto;padding:0 20px}
 </main>
 <footer class="footer">© 2026 SV &amp; BV Digital.PK • Demo marketplace concept • Terms • Privacy • Copyright policy</footer>
 <div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* Supabase browser configuration. Add the project's sb_publishable_... key below.
+   Never place a Supabase secret/service_role key in this public file. */
+const SUPABASE_URL = "https://ptbewlfumywygpfgcmrh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 /* VIDEOMART BACKGROUND PRODUCT / POLICY CONFIGURATION
    These are requirements, not live integrations. Enforce them again on the server.
    Never put secret API values in this file or expose them to browser JavaScript.
@@ -139,10 +146,56 @@ function showUpload(){hidePanels();$("upload").classList.remove("hidden");$("upl
 function showLibrary(){hidePanels();$("library").classList.remove("hidden");renderLibrary();$("library").scrollIntoView({behavior:"smooth"})}
 function showSeller(){hidePanels();$("seller").classList.remove("hidden");$("seller").scrollIntoView({behavior:"smooth"})}
 function showAuth(){
- $("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2>Welcome to SV &amp; BV Digital.PK</h2><p class="muted">Sign in to buy videos or manage your creator account.</p><button class="outline" style="width:100%;margin:7px 0" onclick="toast('Google OAuth needs backend configuration.');closeModal()">Continue with Google</button><div class="field"><label>Email address</label><input id="authEmail" type="email" placeholder="you@example.com"></div><button class="primary" style="width:100%" onclick="sendDemoOtp()">Continue with email</button><p class="muted" style="font-size:11px">Demo only: real OTP delivery and verification are not enabled.</p></div></div>`;
+  const user = currentUser;
+  const emailFields = `<div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <button class="primary" style="width:100%" onclick="sendEmailOtp()">Send 6-digit email code</button>
+    <div id="otpStep" class="hidden"><div class="field"><label>Six-digit code</label><input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><button class="primary" style="width:100%" onclick="verifyEmailOtp()">Verify code</button></div>`;
+  $("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2>Welcome to SV &amp; BV Digital.PK</h2>
+    ${user ? `<p class="muted">Signed in as <b>${esc(user.email || "Google user")}</b></p><button class="outline" style="width:100%" onclick="signOutUser()">Sign out</button>` :
+    `<p class="muted">Sign in to buy videos or manage your creator account.</p><button class="outline" style="width:100%;margin:7px 0" onclick="signInWithGoogle()">Continue with Google</button><div class="notice">Or sign in using a one-time six-digit email code.</div>${emailFields}`}
+    <p class="muted" style="font-size:11px">Authentication is provided by Supabase. Email OTP requires the Supabase email template to display the token.</p></div></div>`;
 }
-function sendDemoOtp(){const e=$("authEmail").value;if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){toast("Enter a valid email address.");return}toast("Email accepted in demo. Connect a secure OTP provider for real verification.");closeModal()}
+async function signInWithGoogle(){
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if(error) toast("Google sign-in error: " + error.message);
+}
+async function sendEmailOtp(){
+  const email = $("authEmail").value.trim();
+  if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){toast("Enter a valid email address.");return}
+  const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if(error){toast("Could not send code: " + error.message);return}
+  $("otpStep").classList.remove("hidden");
+  toast("A sign-in code has been sent to your email.");
+}
+async function verifyEmailOtp(){
+  const email = $("authEmail").value.trim();
+  const token = $("authOtp").value.trim();
+  if(!/^\\d{6}$/.test(token)){toast("Enter the six-digit code.");return}
+  const { error } = await supabaseClient.auth.verifyOtp({ email, token, type: "email" });
+  if(error){toast("Code verification failed: " + error.message);return}
+  closeModal();
+  toast("You are signed in successfully.");
+}
+async function signOutUser(){
+  const { error } = await supabaseClient.auth.signOut();
+  if(error){toast("Sign-out error: " + error.message);return}
+  closeModal(); toast("You have signed out.");
+}
 function closeModal(){$("modalRoot").innerHTML=""}
+let currentUser = null;
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  const authButton = $("authButton");
+  if(authButton) authButton.textContent = currentUser ? "My account" : "Sign in";
+});
+supabaseClient.auth.getSession().then(({ data }) => {
+  currentUser = data.session?.user || null;
+  const authButton = $("authButton");
+  if(authButton) authButton.textContent = currentUser ? "My account" : "Sign in";
+})
 $("uploadForm").addEventListener("submit",e=>{
  e.preventDefault();const f=$("videoFile").files[0];if(!f)return;
  if(!f.type.startsWith("video/")){toast("Please select a valid video file.");return}
